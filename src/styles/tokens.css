@@ -1,0 +1,53 @@
+:root {
+  /* Strict Brand Palette — No additional accent colors */
+  --oa-navy-primary: #1B263B;
+  --oa-navy-secondary: #263754;
+  --oa-navy-deep: #0D1B2A;
+  --oa-text-dark: #151E29;
+  --oa-grey-light: #E0E1DD;
+  --oa-white: #FFFFFF;
+  --oa-bg-dark: #091D33;
+  --oa-black: #111111;
+
+  /* Semantic Surface & Border Tokens (derived strictly from palette) */
+  --oa-surface-light: var(--oa-white);
+  --oa-surface-muted: var(--oa-grey-light);
+  --oa-surface-dark: var(--oa-bg-dark);
+
+  --oa-border-light: rgba(38, 55, 84, 0.16);
+  --oa-border-light-strong: rgba(38, 55, 84, 0.32);
+  --oa-border-dark: var(--oa-navy-secondary);
+  --oa-border-dark-subtle: rgba(224, 225, 221, 0.16);
+
+  --oa-text-heading: var(--oa-navy-deep);
+  --oa-text-body: var(--oa-text-dark);
+  --oa-text-on-dark: var(--oa-white);
+  --oa-text-on-dark-muted: var(--oa-grey-light);
+
+  /* Strict Typography */
+  --oa-font-heading: 'Syne', Helvetica, Arial, sans-serif;
+  --oa-font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Editorial Layout Grid */
+  --oa-container-max: 1320px;
+  --oa-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --oa-header-height: 84px;
+
+  /* Motion — Restrained & Purposeful */
+  --oa-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --oa-duration-fast: 180ms;
+  --oa-duration-base: 280ms;
+  --oa-duration-slow: 420ms;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --oa-header-height: 76px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --oa-header-height: 68px;
+  }
+}

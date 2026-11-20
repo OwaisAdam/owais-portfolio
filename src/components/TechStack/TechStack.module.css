@@ -1,0 +1,153 @@
+.techStack {
+  width: 100%;
+  background-color: var(--oa-grey-light); /* #E0E1DD */
+  border-bottom: 1px solid var(--oa-border-light-strong);
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--oa-container-max);
+  margin: 0 auto;
+  padding: clamp(4rem, 8vw, 6.75rem) var(--oa-gutter);
+}
+
+/* Centered Editorial Header */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.label {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-family: var(--oa-font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--oa-navy-secondary);
+}
+
+.heading {
+  font-family: var(--oa-font-heading);
+  font-size: clamp(2rem, 3.8vw, 3.125rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--oa-navy-deep);
+  max-width: 22ch;
+  margin-bottom: 1rem;
+}
+
+.summary {
+  font-family: var(--oa-font-body);
+  font-size: clamp(0.9375rem, 1.25vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--oa-text-dark);
+  max-width: 52ch;
+}
+
+/* 4-Column Balanced Grid — Exactly matching user reference screenshot */
+.gridWrapper {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Rounded Tool Tile — Exact Layout from User Screenshot */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: clamp(1.75rem, 3vw, 2.35rem) 1.25rem;
+  background-color: var(--oa-navy-deep); /* #091D33 */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: none;
+  text-align: center;
+  cursor: default;
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+  will-change: transform, opacity;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  background-color: #0E243D;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Large Authentic Colored Logo */
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.card:hover .iconWrapper {
+  transform: scale(1.08);
+}
+
+.icon {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Tool Label */
+.name {
+  font-family: var(--oa-font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--oa-white);
+  margin: 0;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 880px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.875rem;
+  }
+
+  .card {
+    padding: 1.5rem 0.875rem;
+    border-radius: 14px;
+    gap: 0.75rem;
+  }
+
+  .iconWrapper {
+    width: 44px;
+    height: 44px;
+  }
+
+  .name {
+    font-size: 0.875rem;
+  }
+}

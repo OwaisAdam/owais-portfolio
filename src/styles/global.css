@@ -1,0 +1,114 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--oa-header-height);
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--oa-font-body);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--oa-text-body);
+  background-color: var(--oa-surface-light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--oa-font-heading);
+  color: var(--oa-text-heading);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Accessible keyboard focus — sharp architectural outline, zero shadow */
+:focus-visible {
+  outline: 2px solid var(--oa-navy-primary);
+  outline-offset: 3px;
+}
+
+/* Skip to main content link */
+.oa-skip-link {
+  position: fixed;
+  top: -100%;
+  left: var(--oa-gutter);
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  font-family: var(--oa-font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--oa-white);
+  background-color: var(--oa-navy-deep);
+  border: 1px solid var(--oa-navy-secondary);
+}
+
+.oa-skip-link:focus {
+  top: 1rem;
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--oa-navy-primary);
+  color: var(--oa-white);
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

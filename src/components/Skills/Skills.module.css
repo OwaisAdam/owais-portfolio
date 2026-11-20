@@ -1,0 +1,148 @@
+.skills {
+  width: 100%;
+  background-color: var(--oa-bg-dark);
+  color: var(--oa-white);
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--oa-container-max);
+  margin: 0 auto;
+  padding: clamp(4.25rem, 8vw, 6.75rem) var(--oa-gutter);
+}
+
+/* Header — Heading Left, Label Right (alternates cleanly after About) */
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 0.28fr);
+  align-items: start;
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.label {
+  display: inline-block;
+  justify-self: end;
+  padding-top: 0.625rem;
+  font-family: var(--oa-font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--oa-grey-light);
+  opacity: 0.74;
+  white-space: nowrap;
+}
+
+.heading {
+  font-family: var(--oa-font-heading);
+  font-size: clamp(1.875rem, 3.5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--oa-white);
+  max-width: 24ch;
+}
+
+/* Balanced 2x2 Architectural Hairline Grid — Zero Shadows, Zero Heavy Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--oa-navy-secondary);
+  border-bottom: 1px solid var(--oa-navy-secondary);
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(2rem, 3.8vw, 3rem) clamp(1.75rem, 3.2vw, 2.75rem);
+}
+
+.cell:nth-child(odd) {
+  border-right: 1px solid var(--oa-navy-secondary);
+}
+
+.cell:nth-child(1),
+.cell:nth-child(2) {
+  border-bottom: 1px solid var(--oa-navy-secondary);
+}
+
+.title {
+  font-family: var(--oa-font-heading);
+  font-size: clamp(1.3125rem, 2vw, 1.6875rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--oa-white);
+  margin-bottom: 0.875rem;
+}
+
+.description {
+  font-family: var(--oa-font-body);
+  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--oa-grey-light);
+  opacity: 0.84;
+  max-width: 46ch;
+}
+
+.stack {
+  margin-top: auto;
+  padding-top: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.625rem;
+  font-family: var(--oa-font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--oa-grey-light);
+  opacity: 0.78;
+}
+
+.stackEntry {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.stackSlash {
+  color: var(--oa-navy-secondary);
+  font-weight: 400;
+}
+
+/* Tablet Breakpoint */
+@media (max-width: 960px) {
+  .header {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .label {
+    order: -1;
+    justify-self: start;
+    padding-top: 0;
+  }
+}
+
+/* Mobile Breakpoint */
+@media (max-width: 680px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cell,
+  .cell:nth-child(odd),
+  .cell:nth-child(even) {
+    padding: 1.75rem 0;
+    border-right: none;
+    border-bottom: 1px solid var(--oa-navy-secondary);
+  }
+
+  .cell:last-child {
+    border-bottom: none;
+  }
+}
