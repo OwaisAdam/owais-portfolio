@@ -4,11 +4,11 @@ import { useHeroEntrance } from '../../hooks/useGsapScroll';
 import styles from './Hero.module.css';
 
 const ROLES = [
-  'WORDPRESS & WEB DEVELOPER',
-  'ELEMENTOR PRO SPECIALIST',
-  'WOOCOMMERCE STORE BUILDER',
-  'CUSTOM THEME & CSS EXPERT',
-  'CLEAN FRONTEND CRAFTSMAN',
+  'WordPress & Web Developer',
+  'Elementor Pro Specialist',
+  'WooCommerce Store Builder',
+  'Custom Theme Craftsman',
+  'Clean Frontend Developer',
 ];
 
 export function Hero() {
@@ -16,25 +16,25 @@ export function Hero() {
   useHeroEntrance(heroRef);
 
   const [roleIndex, setRoleIndex] = useState(0);
-  const [animClass, setAnimClass] = useState(styles.roleEnter);
+  const [cardState, setCardState] = useState(styles.roleCardEnter);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      // 1. Current word slides UP and fades out (exit)
-      setAnimClass(styles.roleExit);
+      // 1. Current role flips upward with 3D mechanical precision
+      setCardState(styles.roleCardExit);
 
-      // 2. After exit finishes (420ms), prepare next word from below (+16px)
+      // 2. Prepare next role from below (+75deg)
       setTimeout(() => {
         setRoleIndex((prev) => (prev + 1) % ROLES.length);
-        setAnimClass(styles.rolePrep);
+        setCardState(styles.roleCardPrep);
 
-        // 3. Smoothly slide up into place
+        // 3. Flip smoothly into view (0deg)
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
-            setAnimClass(styles.roleEnter);
+            setCardState(styles.roleCardEnter);
           });
         });
-      }, 420);
+      }, 380);
     }, 2800);
 
     return () => clearInterval(interval);
@@ -50,15 +50,19 @@ export function Hero() {
       {/* Main Editorial Typography Stage */}
       <div className={styles.stage}>
         <div className={styles.inner}>
-          <div className={styles.metaBar} data-hero-meta>
-            <span
-              className={styles.metaItem}
-              aria-label={`Role: ${ROLES[roleIndex]}`}
-            >
-              <span className={`${styles.roleSlot} ${animClass}`}>
+          <div className={styles.metaBadge} data-hero-meta>
+            <div className={styles.statusIndicator}>
+              <span className={styles.statusDot} aria-hidden="true" />
+              <span className={styles.statusLabel}>Available for Work</span>
+            </div>
+
+            <span className={styles.divider} aria-hidden="true" />
+
+            <div className={styles.roleStage} aria-live="polite">
+              <span className={`${styles.roleCard} ${cardState}`}>
                 {ROLES[roleIndex]}
               </span>
-            </span>
+            </div>
           </div>
 
           <h1 id="hero-heading" className={styles.headline} data-hero-title>
