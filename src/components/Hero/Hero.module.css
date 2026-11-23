@@ -27,6 +27,8 @@
 }
 
 .metaItem {
+  display: inline-flex;
+  align-items: center;
   font-family: var(--oa-font-body);
   font-size: 0.8125rem;
   font-weight: 500;
@@ -34,6 +36,30 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--oa-navy-secondary);
+  min-height: 1.4rem;
+}
+
+.typewriterText {
+  color: var(--oa-navy-primary);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.typewriterCursor {
+  display: inline-block;
+  margin-left: 3px;
+  color: var(--oa-navy-primary);
+  font-weight: 300;
+  animation: cursorBlink 0.85s infinite ease-in-out;
+}
+
+@keyframes cursorBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
 }
 
 /* Monumental Swiss Editorial Headline */

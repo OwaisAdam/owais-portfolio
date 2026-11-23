@@ -1,11 +1,50 @@
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { HERO_CONTENT } from '../../data/site';
 import { useHeroEntrance } from '../../hooks/useGsapScroll';
 import styles from './Hero.module.css';
 
+const TYPEWRITER_ROLES = [
+  'WORDPRESS & WEB DEVELOPER',
+  'ELEMENTOR PRO SPECIALIST',
+  'WOOCOMMERCE STORE BUILDER',
+  'CUSTOM THEME & CSS EXPERT',
+  'CLEAN FRONTEND CRAFTSMAN',
+];
+
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   useHeroEntrance(heroRef);
+
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [currentText, setCurrentText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const fullText = TYPEWRITER_ROLES[roleIndex];
+    let timer: ReturnType<typeof setTimeout>;
+
+    if (!isDeleting && currentText === fullText) {
+      // Pause at complete word for 2.2 seconds for comfortable reading
+      timer = setTimeout(() => setIsDeleting(true), 2200);
+    } else if (isDeleting && currentText === '') {
+      // Finished erasing, switch to next word after brief breath
+      setIsDeleting(false);
+      setRoleIndex((prev) => (prev + 1) % TYPEWRITER_ROLES.length);
+      timer = setTimeout(() => {}, 350);
+    } else {
+      // Typing speed: 75ms, Erasing speed: 35ms
+      const speed = isDeleting ? 35 : 75;
+      timer = setTimeout(() => {
+        setCurrentText((prev) =>
+          isDeleting
+            ? fullText.substring(0, prev.length - 1)
+            : fullText.substring(0, prev.length + 1)
+        );
+      }, speed);
+    }
+
+    return () => clearTimeout(timer);
+  }, [currentText, isDeleting, roleIndex]);
 
   return (
     <section
@@ -18,7 +57,15 @@ export function Hero() {
       <div className={styles.stage}>
         <div className={styles.inner}>
           <div className={styles.metaBar} data-hero-meta>
-            <span className={styles.metaItem}>{HERO_CONTENT.roleLabel}</span>
+            <span
+              className={styles.metaItem}
+              aria-label={`Role: ${TYPEWRITER_ROLES[roleIndex]}`}
+            >
+              <span className={styles.typewriterText}>{currentText}</span>
+              <span className={styles.typewriterCursor} aria-hidden="true">
+                |
+              </span>
+            </span>
           </div>
 
           <h1 id="hero-heading" className={styles.headline} data-hero-title>
