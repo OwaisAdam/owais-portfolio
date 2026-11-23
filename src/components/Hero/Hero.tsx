@@ -3,7 +3,7 @@ import { HERO_CONTENT } from '../../data/site';
 import { useHeroEntrance } from '../../hooks/useGsapScroll';
 import styles from './Hero.module.css';
 
-const TYPEWRITER_ROLES = [
+const ROLES = [
   'WORDPRESS & WEB DEVELOPER',
   'ELEMENTOR PRO SPECIALIST',
   'WOOCOMMERCE STORE BUILDER',
@@ -16,35 +16,29 @@ export function Hero() {
   useHeroEntrance(heroRef);
 
   const [roleIndex, setRoleIndex] = useState(0);
-  const [currentText, setCurrentText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
+  const [animClass, setAnimClass] = useState(styles.roleEnter);
 
   useEffect(() => {
-    const fullText = TYPEWRITER_ROLES[roleIndex];
-    let timer: ReturnType<typeof setTimeout>;
+    const interval = setInterval(() => {
+      // 1. Current word slides UP and fades out (exit)
+      setAnimClass(styles.roleExit);
 
-    if (!isDeleting && currentText === fullText) {
-      // Pause at complete word for 2.2 seconds for comfortable reading
-      timer = setTimeout(() => setIsDeleting(true), 2200);
-    } else if (isDeleting && currentText === '') {
-      // Finished erasing, switch to next word after brief breath
-      setIsDeleting(false);
-      setRoleIndex((prev) => (prev + 1) % TYPEWRITER_ROLES.length);
-      timer = setTimeout(() => {}, 350);
-    } else {
-      // Typing speed: 75ms, Erasing speed: 35ms
-      const speed = isDeleting ? 35 : 75;
-      timer = setTimeout(() => {
-        setCurrentText((prev) =>
-          isDeleting
-            ? fullText.substring(0, prev.length - 1)
-            : fullText.substring(0, prev.length + 1)
-        );
-      }, speed);
-    }
+      // 2. After exit finishes (420ms), prepare next word from below (+16px)
+      setTimeout(() => {
+        setRoleIndex((prev) => (prev + 1) % ROLES.length);
+        setAnimClass(styles.rolePrep);
 
-    return () => clearTimeout(timer);
-  }, [currentText, isDeleting, roleIndex]);
+        // 3. Smoothly slide up into place
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            setAnimClass(styles.roleEnter);
+          });
+        });
+      }, 420);
+    }, 2800);
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section
@@ -59,11 +53,10 @@ export function Hero() {
           <div className={styles.metaBar} data-hero-meta>
             <span
               className={styles.metaItem}
-              aria-label={`Role: ${TYPEWRITER_ROLES[roleIndex]}`}
+              aria-label={`Role: ${ROLES[roleIndex]}`}
             >
-              <span className={styles.typewriterText}>{currentText}</span>
-              <span className={styles.typewriterCursor} aria-hidden="true">
-                |
+              <span className={`${styles.roleSlot} ${animClass}`}>
+                {ROLES[roleIndex]}
               </span>
             </span>
           </div>
