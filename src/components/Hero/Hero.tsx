@@ -19,9 +19,6 @@ export function Hero() {
         <div className={styles.inner}>
           <div className={styles.metaBar} data-hero-meta>
             <span className={styles.metaItem}>{HERO_CONTENT.roleLabel}</span>
-            <span className={styles.metaLocation}>
-              {HERO_CONTENT.locationLabel}
-            </span>
           </div>
 
           <h1 id="hero-heading" className={styles.headline} data-hero-title>
