@@ -43,13 +43,14 @@
 }
 
 /* ==========================================================================
-   Modern Segmented Filter Bar — Tactile Pill Track for All Devices
+   Clean Architectural Filter Bar — Centered, Simple & Premium (Human-Designed)
    ========================================================================== */
 .filterBarWrapper {
   width: 100%;
   display: flex;
+  justify-content: center;
   align-items: center;
-  padding: 1.5rem 0 clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.75rem, 3.5vw, 2.5rem) 0 clamp(2.25rem, 4.5vw, 3.5rem);
   border-bottom: 1px solid var(--oa-border-light);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -64,30 +65,26 @@
 .filterBar {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
-  padding: 0.3125rem;
-  background-color: rgba(13, 27, 42, 0.04);
-  border: 1px solid rgba(38, 55, 84, 0.12);
-  border-radius: 9999px;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.2vw, 0.875rem);
   flex-shrink: 0;
-  transition: border-color var(--oa-duration-fast) var(--oa-ease-editorial);
 }
 
 .filterTab {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5625rem 1.125rem;
+  justify-content: center;
+  padding: 0.6875rem 1.375rem;
   font-family: var(--oa-font-body);
-  font-size: 0.8125rem;
+  font-size: 0.84375rem;
   font-weight: 500;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--oa-navy-secondary);
-  background: transparent;
-  border: none;
-  border-radius: 9999px;
+  background-color: transparent;
+  border: 1px solid var(--oa-border-light-strong);
+  border-radius: 4px;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
@@ -95,59 +92,26 @@
   -webkit-tap-highlight-color: transparent;
   transition:
     background-color var(--oa-duration-fast) var(--oa-ease-editorial),
-    color var(--oa-duration-fast) var(--oa-ease-editorial),
-    box-shadow var(--oa-duration-fast) var(--oa-ease-editorial),
-    transform var(--oa-duration-fast) var(--oa-ease-editorial);
+    border-color var(--oa-duration-fast) var(--oa-ease-editorial),
+    color var(--oa-duration-fast) var(--oa-ease-editorial);
 }
 
 .filterTab:hover {
   color: var(--oa-navy-deep);
-  background-color: rgba(13, 27, 42, 0.06);
+  border-color: var(--oa-navy-deep);
+  background-color: rgba(13, 27, 42, 0.03);
 }
 
 .filterTab:active {
-  transform: scale(0.97);
+  transform: translateY(1px);
 }
 
 .filterTabActive {
   color: var(--oa-white) !important;
   background-color: var(--oa-navy-deep) !important;
+  border-color: var(--oa-navy-deep) !important;
   font-weight: 600;
-  box-shadow: 0 4px 12px rgba(13, 27, 42, 0.18);
-}
-
-.tabLabel {
-  display: inline-block;
-  line-height: 1;
-}
-
-.tabBadge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 1.25rem;
-  height: 1.25rem;
-  padding: 0 0.375rem;
-  font-family: var(--oa-font-body);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  line-height: 1;
-  border-radius: 9999px;
-  background-color: rgba(38, 55, 84, 0.08);
-  color: var(--oa-navy-secondary);
-  transition:
-    background-color var(--oa-duration-fast) var(--oa-ease-editorial),
-    color var(--oa-duration-fast) var(--oa-ease-editorial);
-}
-
-.filterTab:hover .tabBadge {
-  background-color: rgba(38, 55, 84, 0.14);
-  color: var(--oa-navy-deep);
-}
-
-.filterTabActive .tabBadge {
-  background-color: rgba(255, 255, 255, 0.22);
-  color: var(--oa-white);
+  box-shadow: none;
 }
 
 /* ==========================================================================
@@ -434,6 +398,7 @@
 
 @media (max-width: 640px) {
   .filterBarWrapper {
+    justify-content: flex-start;
     margin: 0 calc(-1 * var(--oa-gutter));
     padding-left: var(--oa-gutter);
     padding-right: var(--oa-gutter);
@@ -441,21 +406,12 @@
   }
 
   .filterBar {
-    gap: 0.25rem;
-    padding: 0.25rem;
+    gap: 0.4375rem;
   }
 
   .filterTab {
-    padding: 0.4375rem 0.8125rem;
+    padding: 0.5rem 0.9375rem;
     font-size: 0.75rem;
-    gap: 0.375rem;
-  }
-
-  .tabBadge {
-    min-width: 1.125rem;
-    height: 1.125rem;
-    font-size: 0.625rem;
-    padding: 0 0.3rem;
   }
 
   .titleRow {
