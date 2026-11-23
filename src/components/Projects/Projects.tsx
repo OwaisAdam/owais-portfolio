@@ -9,13 +9,14 @@ type CategoryFilter = 'All' | 'WordPress' | 'Elementor' | 'React';
 interface FilterTab {
   key: CategoryFilter;
   label: string;
+  mobileLabel: string;
 }
 
 const FILTER_TABS: readonly FilterTab[] = [
-  { key: 'All', label: 'All Work' },
-  { key: 'WordPress', label: 'WordPress & Themes' },
-  { key: 'Elementor', label: 'Elementor Pro' },
-  { key: 'React', label: 'React' },
+  { key: 'All', label: 'All Work', mobileLabel: 'All' },
+  { key: 'WordPress', label: 'WordPress & Themes', mobileLabel: 'WordPress' },
+  { key: 'Elementor', label: 'Elementor Pro', mobileLabel: 'Elementor' },
+  { key: 'React', label: 'React', mobileLabel: 'React' },
 ];
 
 export function Projects() {
@@ -121,7 +122,8 @@ export function Projects() {
                     .join(' ')}
                   onClick={() => setActiveFilter(tab.key)}
                 >
-                  {tab.label}
+                  <span className={styles.desktopLabel}>{tab.label}</span>
+                  <span className={styles.mobileLabel}>{tab.mobileLabel}</span>
                 </button>
               );
             })}
