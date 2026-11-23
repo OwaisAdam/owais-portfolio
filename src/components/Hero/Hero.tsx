@@ -3,12 +3,12 @@ import { HERO_CONTENT } from '../../data/site';
 import { useHeroEntrance } from '../../hooks/useGsapScroll';
 import styles from './Hero.module.css';
 
-const ROLES = [
-  'WordPress & Web Developer',
-  'Elementor Pro Specialist',
-  'WooCommerce Store Builder',
-  'Custom Theme Craftsman',
-  'Clean Frontend Developer',
+const TYPEWRITER_ROLES = [
+  'WORDPRESS & WEB DEVELOPER',
+  'ELEMENTOR PRO SPECIALIST',
+  'WOOCOMMERCE STORE BUILDER',
+  'CUSTOM THEME & CSS EXPERT',
+  'CLEAN FRONTEND CRAFTSMAN',
 ];
 
 export function Hero() {
@@ -16,29 +16,35 @@ export function Hero() {
   useHeroEntrance(heroRef);
 
   const [roleIndex, setRoleIndex] = useState(0);
-  const [cardState, setCardState] = useState(styles.roleCardEnter);
+  const [currentText, setCurrentText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      // 1. Current role flips upward with 3D mechanical precision
-      setCardState(styles.roleCardExit);
+    const fullText = TYPEWRITER_ROLES[roleIndex];
+    let timer: ReturnType<typeof setTimeout>;
 
-      // 2. Prepare next role from below (+75deg)
-      setTimeout(() => {
-        setRoleIndex((prev) => (prev + 1) % ROLES.length);
-        setCardState(styles.roleCardPrep);
+    if (!isDeleting && currentText === fullText) {
+      // Pause at complete word for 2.2 seconds for comfortable reading
+      timer = setTimeout(() => setIsDeleting(true), 2200);
+    } else if (isDeleting && currentText === '') {
+      // Finished erasing, switch to next word after brief breath
+      setIsDeleting(false);
+      setRoleIndex((prev) => (prev + 1) % TYPEWRITER_ROLES.length);
+      timer = setTimeout(() => {}, 350);
+    } else {
+      // Typing speed: 75ms, Erasing speed: 35ms
+      const speed = isDeleting ? 35 : 75;
+      timer = setTimeout(() => {
+        setCurrentText((prev) =>
+          isDeleting
+            ? fullText.substring(0, prev.length - 1)
+            : fullText.substring(0, prev.length + 1)
+        );
+      }, speed);
+    }
 
-        // 3. Flip smoothly into view (0deg)
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            setCardState(styles.roleCardEnter);
-          });
-        });
-      }, 380);
-    }, 2800);
-
-    return () => clearInterval(interval);
-  }, []);
+    return () => clearTimeout(timer);
+  }, [currentText, isDeleting, roleIndex]);
 
   return (
     <section
@@ -50,19 +56,16 @@ export function Hero() {
       {/* Main Editorial Typography Stage */}
       <div className={styles.stage}>
         <div className={styles.inner}>
-          <div className={styles.metaBadge} data-hero-meta>
-            <div className={styles.statusIndicator}>
-              <span className={styles.statusDot} aria-hidden="true" />
-              <span className={styles.statusLabel}>Available for Work</span>
-            </div>
-
-            <span className={styles.divider} aria-hidden="true" />
-
-            <div className={styles.roleStage} aria-live="polite">
-              <span className={`${styles.roleCard} ${cardState}`}>
-                {ROLES[roleIndex]}
+          <div className={styles.metaBar} data-hero-meta>
+            <span
+              className={styles.metaItem}
+              aria-label={`Role: ${TYPEWRITER_ROLES[roleIndex]}`}
+            >
+              <span className={styles.typewriterText}>{currentText}</span>
+              <span className={styles.typewriterCursor} aria-hidden="true">
+                |
               </span>
-            </div>
+            </span>
           </div>
 
           <h1 id="hero-heading" className={styles.headline} data-hero-title>
