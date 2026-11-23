@@ -82,6 +82,11 @@ export function Projects() {
   const SECONDS_PER_CARD = 3.2;
   const marqueeDuration = `${marqueeItems.length * SECONDS_PER_CARD}s`;
 
+  const getTabCount = (key: CategoryFilter): number => {
+    if (key === 'All') return PROJECTS_CONTENT.projects.length;
+    return PROJECTS_CONTENT.projects.filter((p) => p.category === key).length;
+  };
+
   return (
     <section
       ref={sectionRef}
@@ -98,33 +103,36 @@ export function Projects() {
           </h2>
         </div>
 
-        {/* Clean Filter Bar */}
-        <div
-          className={styles.filterBar}
-          role="tablist"
-          aria-label="Project categories"
-          data-reveal-filter
-        >
-          {FILTER_TABS.map((tab) => {
-            const isActive = activeFilter === tab.key;
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={[
-                  styles.filterTab,
-                  isActive ? styles.filterTabActive : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-                onClick={() => setActiveFilter(tab.key)}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
+        {/* Modern Segmented Filter Bar — Tactile Pill Track for All Devices */}
+        <div className={styles.filterBarWrapper} data-reveal-filter>
+          <div
+            className={styles.filterBar}
+            role="tablist"
+            aria-label="Project categories"
+          >
+            {FILTER_TABS.map((tab) => {
+              const isActive = activeFilter === tab.key;
+              const count = getTabCount(tab.key);
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={[
+                    styles.filterTab,
+                    isActive ? styles.filterTabActive : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  onClick={() => setActiveFilter(tab.key)}
+                >
+                  <span className={styles.tabLabel}>{tab.label}</span>
+                  <span className={styles.tabBadge}>{count}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Conditional View:
