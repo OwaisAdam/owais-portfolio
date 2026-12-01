@@ -45,8 +45,8 @@ export const HERO_CONTENT = {
   locationLabel: 'Karachi, Pakistan',
   headlineLine1: 'I build thoughtful',
   headlineLine2Prefix: 'websites with ',
-  headlineAccent: 'WordPress',
-  headlineLine3: '& clean code.',
+  headlineAccent: 'WordPress,',
+  headlineLine3: 'Shopify & clean code.',
   summary:
     'I help businesses and teams turn ideas into fast, responsive websites—combining Elementor Pro, custom theme development, WooCommerce, Shopify, and clean frontend coding.',
   primaryCta: {

@@ -4,9 +4,9 @@ import { useHeroEntrance } from '../../hooks/useGsapScroll';
 import styles from './Hero.module.css';
 
 const TYPEWRITER_ROLES = [
-  'WORDPRESS & WEB DEVELOPER',
+  'WORDPRESS & SHOPIFY DEVELOPER',
   'ELEMENTOR PRO SPECIALIST',
-  'WOOCOMMERCE STORE BUILDER',
+  'WOOCOMMERCE & SHOPIFY BUILDER',
   'CUSTOM THEME & CSS EXPERT',
   'CLEAN FRONTEND CRAFTSMAN',
 ];
