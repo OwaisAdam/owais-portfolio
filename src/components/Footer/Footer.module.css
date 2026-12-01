@@ -119,6 +119,30 @@
   color: var(--oa-white);
 }
 
+.socialRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 0.25rem;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--oa-font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--oa-grey-light);
+  transition: color var(--oa-duration-fast) var(--oa-ease-editorial), transform var(--oa-duration-fast) var(--oa-ease-editorial);
+}
+
+.socialLink:hover {
+  color: var(--oa-white);
+  transform: translateY(-1px);
+}
+
 .emailLink:focus-visible {
   outline: 2px solid var(--oa-white);
   outline-offset: 6px;

@@ -28,6 +28,8 @@ export const SITE_INFO = {
   whatsappUrl: 'https://wa.me/923202052434',
   email: 'owaisadam500@gmail.com',
   mailto: 'mailto:owaisadam500@gmail.com',
+  linkedinUrl: 'https://www.linkedin.com/in/owais-adam-dev/',
+  githubUrl: 'https://github.com/OwaisAdam',
   copyrightYear: 2026,
 } as const;
 
