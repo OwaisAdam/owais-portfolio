@@ -48,7 +48,7 @@ export const HERO_CONTENT = {
   headlineAccent: 'WordPress',
   headlineLine3: '& clean code.',
   summary:
-    'I help businesses and teams turn ideas into fast, responsive websites—combining Elementor Pro, custom theme development, WooCommerce, and clean frontend coding.',
+    'I help businesses and teams turn ideas into fast, responsive websites—combining Elementor Pro, custom theme development, WooCommerce, Shopify, and clean frontend coding.',
   primaryCta: {
     label: 'View My Work',
     href: '#projects',
@@ -91,7 +91,7 @@ export const ABOUT_CONTENT = {
     'When a layout calls for precision beyond a page builder, I write clean HTML, CSS, JavaScript, and PHP to refine every detail. I also combine hands-on coding with AI-assisted development tools to work thoughtfully, solve problems faster, and keep growing my working knowledge of React.',
   ] as readonly string[],
   details: [
-    { label: 'Core Focus', value: 'WordPress, Elementor & WooCommerce' },
+    { label: 'Core Focus', value: 'WordPress, Elementor, WooCommerce & Shopify' },
     { label: 'Custom Code', value: 'HTML5, CSS3, JavaScript & PHP' },
     { label: 'Approach', value: 'Theme Craft & AI-Assisted Workflow' },
   ] as readonly AboutDetailRow[],
@@ -104,8 +104,8 @@ export const SKILLS_CONTENT = {
     {
       title: 'WordPress Development',
       description:
-        'Responsive WordPress websites, Elementor Pro builds, and WooCommerce storefronts designed to be fast and straightforward to manage.',
-      stack: ['WordPress', 'Elementor Pro', 'WooCommerce'],
+        'Responsive WordPress websites, Elementor Pro builds, and WooCommerce & Shopify storefronts designed to be fast and straightforward to manage.',
+      stack: ['WordPress', 'Elementor Pro', 'WooCommerce', 'Shopify'],
     },
     {
       title: 'Theme Customization',

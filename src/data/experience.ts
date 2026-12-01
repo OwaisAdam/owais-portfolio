@@ -18,6 +18,7 @@ export const EXPERIENCE_CONTENT = {
       bullets: [
         'Build and customize responsive WordPress websites using Elementor Pro to match client branding requirements.',
         'Customize WooCommerce stores, including checkout setup and product variation management.',
+        'Build and customize Shopify storefronts, including theme customization, product setup, and responsive layouts.',
         'Improve website speed and fix performance issues using caching tools such as NitroPack and LiteSpeed.',
         'Test changes on staging environments and migrate websites to live servers.',
         'Write custom CSS to fine-tune typography, spacing, and responsive layouts.',
